@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omni-OS · Command Center</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand"><span class="logo">✦</span> Omni-OS</div>
+
+      <nav aria-label="Main navigation">
+        <button class="active" type="button">⌂ Workspace</button>
+        <button type="button">▦ Planner</button>
+        <button type="button">✧ Studio</button>
+        <button type="button">⌘ Code</button>
+      </nav>
+
+      <div class="header-right">
+        <button
+          class="chip customize-trigger"
+          id="customize-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="customize-panel"
+        >⚙ Customize</button>
+
+        <label class="muted" for="language">Code language</label>
+        <select id="language" aria-label="Choose a programming language"></select>
+        <div class="avatar" aria-label="Profile: Alex">A</div>
+      </div>
+    </header>
+
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="eyebrow">Your AI workspace</div>
+      <h1 id="welcome-title">Welcome back, Alex.</h1>
+      <p>Your Rust project is 60% complete. What would you like to work on?</p>
+
+      <form class="command" id="command-form">
+        <span aria-hidden="true">/</span>
+        <input
+          id="prompt"
+          aria-label="Ask, search, or create"
+          placeholder="Ask, search, code, or plan anything..."
+          autocomplete="off"
+        >
+        <button class="primary" type="submit">✦ Run</button>
+      </form>
+
+      <div class="quick-actions" aria-label="Quick actions">
+        <button class="chip" data-command="/search " type="button">⌕ Search</button>
+        <button class="chip" data-command="/code " type="button">⌘ Code</button>
+        <button class="chip" data-command="/plan " type="button">▦ Plan</button>
+        <button class="chip" data-command="/create " type="button">✧ Create</button>
+        <button class="chip" data-command="/help" type="button">? Help</button>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Your workspace</h2>
+      <span class="muted">Today · Personal workspace</span>
+    </div>
+
+    <section class="grid" aria-label="Workspace cards">
+      <article class="card answer-card">
+        <div class="card-top">
+          <h3>How do vector databases work?</h3>
+          <span class="tag">SEARCH SUMMARY</span>
+        </div>
+        <p>
+          They store items as numerical representations called vectors. A search
+          can compare those vectors to find information with similar meaning.
+        </p>
+        <div class="status">
+          Prototype answer · connect search and AI services for live results
+        </div>
+        <p class="card-action">
+          <button class="chip" type="button" id="save-button">
+            ＋ Save to Knowledge Vault
+          </button>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Code workspace</h3>
+          <span class="tag" id="language-label">PYTHON</span>
+        </div>
+        <p>Selected language: <span id="selected-language">Python</span></p>
+        <pre id="code-sample" aria-label="Sample code"></pre>
+        <span class="muted">Sample only · no code is executed</span>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Planner</h3>
+          <span class="tag">2 TASKS</span>
+        </div>
+        <div class="task">
+          <span class="dot"></span>
+          <span>Finish project setup<br><span class="muted">Today</span></span>
+        </div>
+        <div class="task">
+          <span class="dot"></span>
+          <span>Review the search results<br><span class="muted">Tomorrow</span></span>
+        </div>
+        <p class="card-action">
+          <button class="chip" id="task-button" type="button">＋ Add a task</button>
+        </p>
+      </article>
+    </section>
+
+    <section class="customize-panel card" id="customize-panel" hidden>
+      <div class="card-top">
+        <h2>Customize your screen</h2>
+        <button class="chip" id="close-customize" type="button">Close</button>
+      </div>
+
+      <label for="accent-color">Accent color</label>
+      <input id="accent-color" type="color" value="#3b82f6">
+
+      <label for="text-size">Text size</label>
+      <select id="text-size">
+        <option value="15">Standard</option>
+        <option value="17">Large</option>
+        <option value="19">Extra large</option>
+      </select>
+
+      <label class="setting-row" for="compact-layout">
+        <input id="compact-layout" type="checkbox">
+        Use compact layout
+      </label>
+
+      <button class="chip" id="reset-customize" type="button">
+        Reset settings
+      </button>
+    </section>
+  </main>
+
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
